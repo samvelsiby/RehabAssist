@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TS Fitness Trainer MVP</title>
+  </head>
+  <body>
+    <main class="app">
+      <section class="header">
+        <h1>Exercise Analyzer (TypeScript MVP)</h1>
+        <p>MediaPipe Pose feedback for squats, hamstring curls, and heel raises</p>
+      </section>
+
+      <section class="layout">
+        <article class="video-card">
+          <div class="video-wrap">
+            <video id="input-video" playsinline></video>
+            <canvas id="output-canvas"></canvas>
+          </div>
+        </article>
+
+        <aside class="panel-card">
+          <div class="controls">
+            <label for="exercise-select">
+              Exercise
+              <select id="exercise-select">
+                <option value="squat">Squat Analyzer</option>
+                <option value="hamstring_curl">Standing Hamstring Curl</option>
+                <option value="heel_raise">Heel Raise</option>
+              </select>
+            </label>
+            <label for="side-select">
+              Facing Side
+              <select id="side-select">
+                <option value="left">Left</option>
+                <option value="right">Right</option>
+              </select>
+            </label>
+            <span class="status" id="status-text">Starting camera...</span>
+          </div>
+
+          <div class="stats">
+            <div class="stat-box">
+              <strong>State</strong>
+              <span id="state-value">-</span>
+            </div>
+            <div class="stat-box">
+              <strong>Correct Reps</strong>
+              <span id="correct-value">0</span>
+            </div>
+            <div class="stat-box">
+              <strong>Incorrect Reps</strong>
+              <span id="incorrect-value">0</span>
+            </div>
+          </div>
+
+          <div class="angles">
+            <strong>Metrics</strong>
+            <span id="angle-value">Torso: 0 | Hip-Knee: 0 | Knee-Ankle: 0</span>
+          </div>
+
+          <div class="demo">
+            <strong>Good Rep Animation</strong>
+            <canvas id="demo-canvas" width="360" height="220"></canvas>
+          </div>
+
+          <ul id="feedback-list"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js"></script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
